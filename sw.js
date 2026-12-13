@@ -1,4 +1,4 @@
-// Offline cache for SakitaFetalHb. The cache name changes whenever any file changes, so a new upload replaces the old copy
+// Offline cache for fetaltyping. The cache name changes whenever any file changes, so a new upload replaces the old copy
 // on the next online launch; until then (and whenever offline) the stored copy is used.
 const CACHE = 'sakita-fetalhb-4cf72ec7ca';
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
