@@ -267,7 +267,7 @@ th{background:var(--zone);font-weight:600}
 <h2>How fetal Hb typing is interpreted</h2>
 <div class="gcols">
 <div><h3>1 · Is the sample purely fetal?</h3><p>Fetal red cells are macrocytic (MCV ≈ 120–140 fL at mid-gestation) and resist acid elution; adult cells appear as ghost cells. Even 1% maternal blood adds measurable Hb A, which can turn an affected β⁰-thal/Hb E fetus into an apparent Hb E carrier. Check acid elution/KB and MCV before reading Hb A, and analyse fresh blood: degraded Hb F can co-migrate with Hb A.</p></div>
-<div><h3>2 · β-globin axis: look for Hb A</h3><p>At 18–28 weeks every fetus makes mainly Hb F (α₂γ₂) and a small amount of Hb A (α₂β₂), usually ≥ 2%. A fetus without a functioning β gene makes no Hb A: Hb F only means homozygous β⁰-thal; Hb F + Hb E without Hb A means β⁰-thal/Hb E or homozygous Hb E, which differ only slightly in Hb E level and need DNA to separate. A trace of Hb A (≤ 1%) fits β⁺ alleles or slight contamination.</p></div>
+<div><h3>2 · β-globin axis: look for Hb A</h3><p>At 18–28 weeks every fetus makes mainly Hb F (α₂γ₂) and a small amount of Hb A (α₂β₂), usually ≥ 2%. A fetus without a functioning β gene makes no Hb A: Hb F only means homozygous β⁰-thal; Hb F + Hb E without Hb A means β⁰-thal/Hb E or homozygous Hb E, which differ only slightly in Hb E level and need DNA to separate. A trace of Hb A (≤ 1%) fits β⁺ alleles or slight contamination. Deletional HPFH and δβ⁰-thal alleles also make no β chains, so HPFH/β⁰, HPFH/Hb E or δβ⁰/Hb E look like severe disease on fetal typing although they are mild; the parents' Hb F levels and gap-PCR tell them apart.</p></div>
 <div><h3>3 · α-globin axis: grade Hb Bart's</h3><p>When α chains are short, spare γ chains form Hb Bart's (γ₄). Its level rises stepwise with the number of dysfunctional α genes: 0 in normal, ≈ 1% in silent carriers, ≈ 4–5% with two genes affected, ≈ 11% in homozygous Hb CS, ≈ 19% in Hb H disease, ≈ 26–34% in non-deletional Hb H, and ≥ 75% with no Hb F or A in Hb Bart's hydrops. Non-deletional α alleles (Hb CS, Pakse') give higher levels than deletions with the same gene count.</p></div>
 <div><h3>4 · Fit to the parents</h3><p>Each pregnancy inherits one α haplotype and one β allele from each parent, giving up to four equally likely combinations per gene cluster. The fetal pattern should match one of them. If none fits, consider maternal contamination, sample mix-up, an untested parental mutation (rare α-thal 1 deletions, β mutations outside the panel) or misattributed parentage.</p></div>
 <div><h3>5 · Method matters</h3><p>Capillary electrophoresis separates and quantifies Hb Bart's, Hb H and Hb CS well. LPLC merges Hb Bart's with glycated Hb F and over-reads it (hydrops ≈ 99%, Hb H ≈ 43–45%). On HPLC Hb E and Hb A2 co-elute, and intermediate Bart's levels are less well validated.</p></div>
@@ -352,10 +352,15 @@ HPLC:{aMax:10.6,aContam:13,eBE:[1.0,1.6],eEE:2.48,rows:[
 /* ---------- genotype model ---------- */
 const AH={aa:['αα','N'],SEA:['−−SEA','Z'],THAI:['−−THAI','Z'],a37:['−α3.7','D'],a42:['−α4.2','D'],CS:['αCSα','ND'],PS:['αPSα','ND'],QS:['αQSα','ND']};
 const AOPT=[['','not tested'],['aa','αα normal'],['SEA','−−SEA (α-thal 1)'],['THAI','−−THAI (α-thal 1)'],['a37','−α3.7 (α-thal 2)'],['a42','−α4.2 (α-thal 2)'],['CS','αCSα Hb CS'],['PS','αPSα Hb Pakse\''],['QS','αQSα Hb Quong Sze']];
-const BOPT=[['','not tested'],['A','βᴬ normal'],['E','βᴱ Hb E'],['0','β⁰-thal'],['+','β⁺-thal']];
-const BN={A:'βᴬ',E:'βᴱ','0':'β⁰','+':'β⁺'};
+const BOPT=[['','not tested'],['A','βᴬ normal'],['E','βᴱ Hb E'],['0','β⁰-thal'],['+','β⁺-thal'],['u','β-thal, type unspecified'],['H','HPFH (deletional, e.g. SEA-HPFH)'],['D','δβ⁰-thal (e.g. Thai δβ⁰)']];
+const BN={A:'βᴬ',E:'βᴱ','0':'β⁰','+':'β⁺',u:'βᵀ',H:'HPFH',D:'δβ⁰'};
 const ACAT={nl:['Normal α',0],ap:['α-thal 2 trait (silent)',0],cs:['Hb CS / Pakse\' trait',0],a0:['α-thal 1 trait',0],hap:['Homozygous α-thal 2',0],apcs:['α-thal 2 / Hb CS',0],cscs:['Homozygous Hb CS (non-deletional)',1],hbh:['Hb H disease',1],hcs:['Hb H–CS / H–Pakse\' (non-deletional Hb H)',2],hqs:['Hb H–Quong Sze',2],hyd:['Hb Bart\'s hydrops fetalis',2]};
-const BCAT={nl:['Normal β',0,'A'],et:['Hb E trait',0,'A'],bt:['β-thal trait',0,'A'],ee:['Homozygous Hb E',0,'none'],b0e:['β⁰-thal / Hb E disease',2,'none'],bpe:['β⁺-thal / Hb E disease',2,'low'],bmaj:['Homozygous β-thal (major)',2,'none'],bpm:['β⁰/β⁺ or β⁺/β⁺ thalassemia',2,'low']};
+const BCAT={nl:['Normal β',0,'A'],et:['Hb E trait',0,'A'],bt:['β-thal trait',0,'A'],ee:['Homozygous Hb E',0,'none'],b0e:['β⁰-thal / Hb E disease',2,'none'],bpe:['β⁺-thal / Hb E disease',2,'low'],bmaj:['Homozygous β-thal (major)',2,'none'],bpm:['β⁰/β⁺ or β⁺/β⁺ thalassemia',2,'low'],
+ but:['β-thal trait (β⁰/β⁺ unspecified)',0,'A'],bue:['β-thal / Hb E disease (β⁰ or β⁺ unspecified)',2,'low'],bum:['β-thal major / intermedia (allele type unspecified)',2,'low'],
+ ht:['HPFH trait',0,'A'],dt:['δβ⁰-thal trait',0,'A'],he:['HPFH / Hb E (mild, Hb E + high Hb F)',0,'none'],de:['δβ⁰-thal / Hb E (thal intermedia, usually mild)',1,'none'],
+ hb0:['HPFH / β⁰-thal (mild, high Hb F)',0,'none'],hbp:['HPFH / β⁺-thal (mild)',0,'low'],hbu:['HPFH / β-thal (mild)',0,'low'],db:['δβ⁰-thal / β-thal (thalassemia intermedia)',1,'low'],
+ hh:['Homozygous HPFH (benign, Hb F only)',0,'none'],dd:['Homozygous δβ⁰-thal (mild intermedia)',1,'none'],hd:['HPFH / δβ⁰-thal (mild)',0,'none']};
+const BGENE=new Set(['bpe','bpm','but','bue','bum','ht','dt','he','de','hb0','hbp','hbu','db','hh','dd','hd']);
 function aCat(h1,h2){
  const ord={Z:0,ND:1,D:2,N:3};let [x,y]=[h1,h2].sort((p,q)=>ord[AH[p][1]]-ord[AH[q][1]]);const a=AH[x][1],b=AH[y][1];
  if(a==='Z'&&b==='Z')return'hyd';
@@ -366,7 +371,8 @@ function aCat(h1,h2){
 }
 function bCat(x,y){
  const s=[x,y].sort().join('');
- return {AA:'nl',AE:'et','0A':'bt','+A':'bt',EE:'ee','0E':'b0e','+E':'bpe','00':'bmaj','+0':'bpm','++':'bpm'}[s];
+ return {AA:'nl',AE:'et','0A':'bt','+A':'bt',EE:'ee','0E':'b0e','+E':'bpe','00':'bmaj','+0':'bpm','++':'bpm',
+  Au:'but',Eu:'bue','0u':'bum','+u':'bum',uu:'bum',AH:'ht',AD:'dt',EH:'he',DE:'de','0H':'hb0','+H':'hbp',Hu:'hbu','0D':'db','+D':'db',Du:'db',HH:'hh',DD:'dd',DH:'hd'}[s];
 }
 function aRange(M,k){const r=ALPHA[M].rows.find(r=>r[6].includes(k))||ALPHA.CE.rows.find(r=>r[6].includes(k));return r}
 
@@ -403,14 +409,14 @@ const aName=p=>p.al1&&p.al2?`${AH[p.al1][0]}/${AH[p.al2][0]}`:'';
 const bName=p=>p.be1&&p.be2?`${BN[p.be1]}/${BN[p.be2]}`:'';
 function pDesc(p){
  const g=[aName(p),bName(p)].filter(Boolean).join(', ');
- const t=[p.type?'Hb '+p.type:'',p.hbA2!==null?'A2 '+f1(p.hbA2)+'%':'',p.hbE!==null?'E '+f1(p.hbE)+'%':'',p.mcv!==null?'MCV '+f1(p.mcv):'',p.mch!==null?'MCH '+f1(p.mch):''].filter(Boolean).join(', ');
+ const t=[p.type?'Hb '+p.type:'',p.hbA2!==null?'A2 '+f1(p.hbA2)+'%':'',p.hbE!==null?'E '+f1(p.hbE)+'%':'',p.hbF!==null?'F '+f1(p.hbF)+'%':'',p.mcv!==null?'MCV '+f1(p.mcv):'',p.mch!==null?'MCH '+f1(p.mch):''].filter(Boolean).join(', ');
  return [t,g?'genotype '+g+(p.mut?' ('+p.mut+')':''):(p.mut?p.mut:'')].filter(Boolean).join('; ');
 }
 
 /* parental consistency checks */
 function pCheck(p,n){
  const w=[],al=[p.al1,p.al2],be=[p.be1,p.be2],t=(p.type||'').toUpperCase();
- const hasE=be.includes('E'),hasB=be.includes('0')||be.includes('+');
+ const hasE=be.includes('E'),hasB=be.includes('0')||be.includes('+')||be.includes('u'),hasH=be.includes('H'),hasD=be.includes('D');
  const eSeen=(p.hbE!==null&&p.hbE>0)||/(^|[^A-Z])E|EA|EE|EF/.test(t.replace(/A2/g,''));
  if(p.be1&&p.be2&&eSeen&&!hasE) w.push(`${n}: Hb E on Hb typing but no βᴱ in the gene study.`);
  if(p.be1&&p.be2&&hasE&&!eSeen&&(p.hbE!==null||t)) w.push(`${n}: βᴱ in the gene study but no Hb E reported on Hb typing.`);
@@ -419,6 +425,10 @@ function pCheck(p,n){
  if(/CS/.test(t)&&p.al1&&p.al2&&!al.includes('CS')) w.push(`${n}: Hb CS on Hb typing but no αCSα in the α gene study.`);
  if(p.mcv!==null&&p.mcv<80&&al.every(a=>a==='aa')&&be.every(b=>b==='A')) w.push(`${n}: MCV ${f1(p.mcv)} fL with normal α and β results; consider iron deficiency or an untested α-thal 1 deletion.`);
  if(p.mcv!==null&&p.mcv>=80&&(p.mch===null||p.mch>=27)&&al.some(a=>a&&AH[a][1]==='Z')) w.push(`${n}: α-thal 1 carrier with normal MCV/MCH is unusual; re-check.`);
+ if(p.hbF!==null&&p.hbF>=5&&p.be1&&p.be2&&!hasH&&!hasD&&!(be.every(b=>b!=='A'))) w.push(`${n}: Hb F ${f1(p.hbF)}% is raised for a carrier but no HPFH or δβ⁰ allele was entered; consider gap-PCR for SEA-HPFH, Thai δβ⁰ and Chinese Gγ(Aγδβ)⁰ deletions.`);
+ if(hasH&&p.hbF!==null&&p.hbF<10) w.push(`${n}: HPFH carriers usually have Hb F of about 15–30% with normal indices; Hb F ${f1(p.hbF)}% fits poorly — re-check.`);
+ if(hasD&&p.hbF!==null&&p.hbF<5) w.push(`${n}: δβ⁰-thal carriers usually have Hb F 5–20% with normal Hb A2 and microcytosis; Hb F ${f1(p.hbF)}% fits poorly — re-check.`);
+ if(be.includes('u')) w.push(`${n}: β-thal mutation not identified. β⁺ alleles can leave a trace of Hb A in the fetus, and severity differs between alleles; identify the mutation (e.g. reverse dot-blot or sequencing) if possible.`);
  if(!(p.al1&&p.al2)&&(p.al1||p.al2)) w.push(`${n}: only one α haplotype entered.`);
  if(!(p.be1&&p.be2)&&(p.be1||p.be2)) w.push(`${n}: only one β allele entered.`);
  return w;
@@ -453,7 +463,7 @@ function fitAlpha(d,c){
 }
 function fitBeta(d,c,hyd,contam){
  const A=z0(d,'A'),E=z0(d,'E');
- const ex=BCAT[c][2],eExp=['et','ee','b0e','bpe'].includes(c);
+ const ex=BCAT[c][2],eExp=['et','ee','b0e','bpe','bue','he','de'].includes(c);
  const txt=(ex==='A'?'Hb A present':ex==='none'?'no Hb A':'Hb A absent/trace')+(eExp?' + Hb E':'');
  if(hyd)return['?','not assessable in hydrops'];
  if(d.F===null&&d.A===null&&d.E===null)return['?',txt];
@@ -474,7 +484,7 @@ function interpret(d){
  const gen=enumerate(d);
  const risk={hyd:d.rHyd,nd:d.rND,be:d.rBE,bb:d.rBB,ee:d.rEE};
  if(gen.a){if(gen.a.some(x=>x.c==='hyd'))risk.hyd=true;if(gen.a.some(x=>['cscs','hcs','hqs','apcs'].includes(x.c)))risk.nd=true}
- if(gen.b){if(gen.b.some(x=>['b0e','bpe'].includes(x.c)))risk.be=true;if(gen.b.some(x=>['bmaj','bpm'].includes(x.c)))risk.bb=true;if(gen.b.some(x=>x.c==='ee'))risk.ee=true}
+ if(gen.b){if(gen.b.some(x=>['b0e','bpe','bue'].includes(x.c)))risk.be=true;if(gen.b.some(x=>['bmaj','bpm','bum'].includes(x.c)))risk.bb=true;if(gen.b.some(x=>['he','de','hb0','hbp','hbu','db','hh','dd','hd'].includes(x.c)))risk.hp=true;if(gen.b.some(x=>x.c==='ee'))risk.ee=true}
 
  let contam=false;
  if(d.kb==='pos'){contam=true;warn.push(['x','Adult cells on acid elution/KB: maternal contamination. A detectable Hb A cannot be trusted; even 1% adult blood produced 0.8% Hb A in an affected β⁰/E fetus (CE). Repeat sampling or rely on DNA with contamination control (e.g. VNTR/STR).'])}
@@ -514,6 +524,7 @@ function interpret(d){
  if(H>0&&!hyd) alpha.p+=` Hb H ${f1(H)}% supports ≥ 3 α-gene dysfunction when Bart's is ≥ ~17%.`;
 
  /* β axis */
+ const aB0=act.length;
  if(hyd){beta.t='Not assessable';beta.s=0;beta.p='No α-chains: Hb F and Hb A are absent regardless of β-genotype.'}
  else if(F===0&&A===0&&E===0){beta.t='No β-axis data entered';beta.s=0;beta.p=''}
  else if(contam&&A>0){beta.t='Uninterpretable (contamination)';beta.s=1;beta.p=`Hb A ${f1(A)}% may come from maternal blood. β-status needs a clean sample or DNA.`}
@@ -541,6 +552,7 @@ function interpret(d){
   if(A<2) beta.p+=' Hb A is low-normal; β⁺ compound states can show small Hb A, so DNA confirmation is wise if the couple carries a β⁺ allele.';
  }
 
+ const aB1=act.length;
  /* genotype fit table */
  let table=null,best=[];
  if(gen.a||gen.b){
@@ -557,6 +569,33 @@ function interpret(d){
   const okp=table.filter(t=>t.st==='ok').reduce((s,t)=>s+t.p,0);
   table.forEach(t=>t.post=t.st==='ok'&&okp?t.p/okp:0);
   best=table.filter(t=>t.st==='ok');
+  /* β interpretation refined by the parents' β genotypes */
+  if(gen.b&&!hyd&&!(contam&&A>0)){
+   const fb=gen.b.map(b=>[b,fitBeta(d,b.c,hyd,contam)[0]]),okb=fb.filter(x=>x[1]==='ok').map(x=>x[0]),cons=okb.length?okb:fb.filter(x=>x[1]==='mb').map(x=>x[0]);
+   if(cons.length&&cons.some(b=>BGENE.has(b.c))){
+    const sv=cons.map(b=>BCAT[b.c][1]),mx=Math.max(...sv),mn=Math.min(...sv),nm=cons.map(b=>`${b.g} (${BCAT[b.c][0]})`);
+    const prev=beta.p;
+    if(mx===mn){beta.t=(cons.length===1?BCAT[cons[0].c][0]:cons.map(b=>BCAT[b.c][0]).join(' or '))+(mx===2?': AFFECTED':'');beta.s=mx}
+    else{beta.t=`${cons.filter(b=>BCAT[b.c][1]===mx).map(b=>BCAT[b.c][0]).join(' / ')} OR ${cons.filter(b=>BCAT[b.c][1]<mx).map(b=>BCAT[b.c][0]).join(' / ')}: DNA needed`;beta.s=1}
+    let p=`Using both parents' β genotypes, the fetal Hb A/Hb E pattern fits ${nm.join('; ')}. `;
+    const cs=new Set(cons.map(b=>b.c));
+    if([...cs].some(c=>['he','de','hb0','hbp','hbu','db','hh','dd','hd'].includes(c))) p+='Deletional HPFH and δβ⁰-thal alleles make no β chains, so before birth they give the same pattern as β⁰-thal (no Hb A). Fetal Hb typing cannot separate them; the diagnosis rests on the parents\' Hb F levels and gap-PCR/DNA of the fetal sample. HPFH compounds (HPFH/β⁰, HPFH/Hb E, homozygous HPFH) are mild with a high Hb F and usually no transfusion need; δβ⁰-thal compounds behave as thalassemia intermedia, usually mild. ';
+    if(cs.has('bpe')||cs.has('bpm')||cs.has('hbp')) p+='β⁺ alleles let the fetus make a little Hb A (often ≤ 1%), so a trace of Hb A does not exclude disease. Severity depends on the allele: mild β⁺ (e.g. −28, −31, codon 19 Hb Malay) usually gives a milder β⁺/Hb E phenotype, whereas severe β⁺ (e.g. IVS1-5 G>C) behaves like β⁰. ';
+    if(cs.has('bue')||cs.has('bum')||cs.has('but')||cs.has('hbu')) p+='The parental β-thal mutation is unspecified, so β⁰ and β⁺ cannot be told apart and the expected Hb A may be absent or a trace; identifying the mutation sharpens both diagnosis and counselling. ';
+    beta.p=p+'Phenotype reading: '+prev;beta.gene=true;
+    if(mx<2&&aB1>aB0)act.splice(aB0,aB1-aB0);
+    if(mx!==mn) act.push('β-globin DNA analysis of the fetal sample (including gap-PCR for HPFH/δβ⁰ deletions where relevant) before counselling on termination.');
+    else if(mx===0&&[...cs].some(c=>['he','hb0','hbp','hbu','hh','hd'].includes(c))) act.push('Confirm the HPFH compound by gap-PCR; counsel that it is expected to be mild and is not usually an indication for termination.');
+    else if(mx===1) act.push('Counsel on thalassemia intermedia (usually mild for δβ⁰ compounds); confirm by DNA analysis.');
+   }
+  }
+  const hiF=[['mother',d.m],['father',d.f]].filter(([n,p])=>p.hbF!==null&&p.hbF>=5&&p.be1&&p.be2&&![p.be1,p.be2].some(b=>b==='H'||b==='D'));
+  if(gen.b&&!best.length&&!hyd&&A===0&&F>0&&hiF.length&&beta.s===2){
+   beta.t=beta.t.replace(': AFFECTED','')+' OR an untested HPFH/δβ⁰ compound: DNA needed';beta.s=1;
+   beta.p+=` The ${hiF.map(([n,p])=>n+' has Hb F '+f1(p.hbF)+'%').join(' and the ')} with no HPFH/δβ⁰ allele tested. A deletional HPFH or δβ⁰-thal allele from that parent would explain this pattern (e.g. HPFH/β⁰, which is mild) and also why no expected genotype fits.`;
+   if(aB1>aB0)act.splice(aB0,aB1-aB0);
+   act.unshift('Gap-PCR of the parent with raised Hb F (SEA-HPFH, Thai δβ⁰, Chinese Gγ(Aγδβ)⁰) and DNA analysis of the fetal sample before counselling on termination.');
+  }
   if(!best.length&&!table.every(t=>t.st==='mb')) warn.push(['x','The fetal pattern fits none of the genotypes the parents can transmit: consider maternal contamination, sample mix-up, an untested parental mutation (rare α-thal 1 deletion, β mutation outside the panel, other variant) or misattributed parentage. DNA analysis is required.']);
  }
 
@@ -567,9 +606,10 @@ function interpret(d){
  else if(beta.s===2) verdict=beta.t.replace(': AFFECTED','');
  else if(alpha.s===2) verdict='Severe non-deletional Hb H disease pattern';
  else if(sev===1) verdict=contam?'Possible maternal contamination':(beta.s===1?beta.t:'Intermediate α-thalassemia pattern');
+ else if(beta.gene&&!['Normal β','Hb E trait','β-thal trait','β-thal trait (β⁰/β⁺ unspecified)','HPFH trait','δβ⁰-thal trait'].includes(beta.t)){verdict=beta.t;var mildTag=true}
  else verdict=B>0||E>0?'Carrier state; no severe thalassemia disease':'No severe thalassemia disease detected';
  act.push('Interpret alongside both parents\' carrier results and confirm with DNA analysis of the fetal sample.');
- const r={sev,verdict,alpha,beta,warn,pw,act,table,best,risk,hyd,contam};
+ const r={sev,verdict,alpha,beta,warn,pw,act,table,best,risk,hyd,contam,mild:typeof mildTag!=='undefined'&&mildTag};
  r.narr=narrative(d,r);
  return r;
 }
@@ -591,7 +631,7 @@ function narrative(d,r){
   if(r.contam&&A>0) s.push('The Hb A fraction cannot be interpreted because of possible maternal contamination.');
   else if(A>1) s.push(`Hb A of ${f1(A)}% demonstrates β-globin synthesis from at least one normal β allele${E>0?', and Hb E indicates a βᴱ allele':''}, excluding β-thalassemia major and β-thalassemia/Hb E disease.`);
   else if(A>0) s.push(`Only a trace of Hb A (${f1(A)}%) is present, which may reflect a β⁺ allele or slight contamination.`);
-  else if(z('F')>0) s.push(`Hb A is absent, indicating no normal β-globin synthesis${E>0?'; with Hb E present this fits β-thalassemia/Hb E disease or homozygous Hb E':', consistent with homozygous β-thalassemia'}.`);
+  else if(z('F')>0) s.push(`Hb A is absent, indicating no normal β-globin synthesis${E>0?'; with Hb E present this fits β-thalassemia/Hb E disease, homozygous Hb E or an HPFH/δβ⁰–Hb E compound':', consistent with homozygous β-thalassemia or a compound with an HPFH/δβ⁰ deletion'}.`);
  }
  const pd=[['mother',d.m],['father',d.f]].map(([n,p])=>{const t=pDesc(p);return t?`the ${n}: ${t}`:''}).filter(Boolean);
  if(pd.length) s.push(`Parental studies — ${pd.join('; ')}.`);
@@ -615,10 +655,10 @@ function render(){
  const card=$('card');
  if(!r){card.className='card s-none';$('tag').textContent='Awaiting values';$('verdict').textContent='Enter the fetal Hb fractions';$('narr').innerHTML='';$('detail').innerHTML='Interpretation updates as you type. Choose the analyzer first: reference ranges differ between CE, HPLC and LPLC.';save0(d);return}
  card.className='card '+['s-grn','s-amb','s-red'][r.sev];
- $('tag').textContent=['Unaffected / carrier','Intermediate · confirm by DNA','Affected'][r.sev];
+ $('tag').textContent=r.mild&&r.sev===0?'Mild condition · not severe':['Unaffected / carrier','Intermediate · confirm by DNA','Affected'][r.sev];
  $('verdict').textContent=r.verdict;
  $('narr').innerHTML=`<div class="narr"><h3>Interpretation</h3>${esc(r.narr)}</div>`;
- const rk=r.risk,rl=[rk.hyd&&'Hb Bart\'s hydrops',rk.nd&&'non-deletional α disease',rk.be&&'β-thal/Hb E',rk.bb&&'homozygous β-thal',rk.ee&&'homozygous Hb E'].filter(Boolean);
+ const rk=r.risk,rl=[rk.hyd&&'Hb Bart\'s hydrops',rk.nd&&'non-deletional α disease',rk.be&&'β-thal/Hb E',rk.bb&&'homozygous β-thal',rk.ee&&'homozygous Hb E',rk.hp&&'HPFH / δβ⁰ compound (mimics severe β disease)'].filter(Boolean);
  const gt=r.table?`<div class="ax"><h3>Possible fetal genotypes from the parents</h3><div class="scroll"><table class="gt"><thead><tr><th>Genotype</th><th>Prior</th><th>Expected</th><th>Fits?</th></tr></thead><tbody>${r.table.map(x=>`<tr><td><b>${esc(x.g)}</b><br><span style="color:var(--mut)">${esc(x.name)}</span></td><td>${Math.round(x.p*100)}%</td><td>${esc(x.exp)}</td><td class="${x.st}">${x.st==='ok'?'✓ fits'+(r.best.length>1?' ('+Math.round(x.post*100)+'%)':''):x.st==='mb'?'borderline':'✗'}</td></tr>`).join('')}</tbody></table></div><p class="sum">Prior = Mendelian probability (α and β inherited independently). Percent in brackets = share among genotypes that fit.</p></div>`:'';
  const w=[...r.warn,...r.pw.map(x=>['w',x])];
  const wh=w.length?`<div class="ax"><h3>Specimen, method &amp; parental checks</h3><ul class="f">${w.map(x=>`<li class="${x[0]}">${esc(x[1])}</li>`).join('')}</ul></div>`:'';
@@ -713,6 +753,15 @@ const PRESETS=[
 ['β-thalassemia & Hb E','β⁰-thal / Hb E (HPLC)',{method:'HPLC',ga:21,F:98.7,E:1.3,m:P('A2A',5.4,null,64,['aa','aa'],['0','A'],'codon 41/42'),f:P('EA',null,27,78,['aa','aa'],['E','A'])}],
 ['β-thalassemia & Hb E','Homozygous E vs β/E',{method:'CE',ga:24,F:97.5,E:2.5,m:P('EA',null,27,76,['aa','aa'],['E','A']),f:P('EF',null,null,62,['aa','aa'],['0','E'],'codon 17')}],
 ['β-thalassemia & Hb E','Homozygous Hb E',{method:'CE',ga:20,F:97.5,E:2.5,m:P('EA',null,27,76,['aa','aa'],['E','A']),f:P('EA',null,28,77,['aa','aa'],['E','A'])}],
+['Gene study: β⁺, unspecified, HPFH','β⁺ (−28) / Hb E',{method:'CE',ga:20,F:97.7,A:0.8,E:1.5,m:P('A2A',4.6,null,72,['aa','aa'],['+','A'],'−28 (A→G)'),f:P('EA',null,27,78,['aa','aa'],['E','A'])}],
+['Gene study: β⁺, unspecified, HPFH','β⁺ (−28) trait vs normal',{method:'CE',ga:21,F:95.0,A:5.0,m:P('A2A',4.6,null,72,['aa','aa'],['+','A'],'−28 (A→G)'),f:P('A2A',5.4,null,64,['aa','aa'],['0','A'],'codon 41/42')}],
+['Gene study: β⁺, unspecified, HPFH','Unspecified β-thal / Hb E',{method:'CE',ga:20,F:98.6,E:1.4,m:P('A2A',5.5,null,64,['aa','aa'],['u','A'],'mutation not identified'),f:P('EA',null,27,78,['aa','aa'],['E','A'])}],
+['Gene study: β⁺, unspecified, HPFH','Unspecified β-thal, trace Hb A',{method:'HPLC',ga:21,F:97.9,A:0.6,E:1.5,m:P('A2A',5.1,null,66,['aa','aa'],['u','A'],'not identified on Thai panel'),f:P('EA',null,26,77,['aa','aa'],['E','A'])}],
+['Gene study: β⁺, unspecified, HPFH','HPFH / Hb E',{method:'CE',ga:20,F:98.5,E:1.5,m:Object.assign(P('A2A F',2.2,null,84,['aa','aa'],['H','A'],'SEA-HPFH'),{hbF:24}),f:P('EA',null,27,78,['aa','aa'],['E','A'])}],
+['Gene study: β⁺, unspecified, HPFH','HPFH / β⁰-thal',{method:'CE',ga:21,F:100,m:Object.assign(P('A2A F',2.3,null,85,['aa','aa'],['H','A'],'SEA-HPFH'),{hbF:26}),f:P('A2A',5.4,null,63,['aa','aa'],['0','A'],'codon 17')}],
+['Gene study: β⁺, unspecified, HPFH','δβ⁰-thal / Hb E',{method:'CE',ga:20,F:98.6,E:1.4,m:Object.assign(P('A2A F',2.5,null,70,['aa','aa'],['D','A'],'Thai δβ⁰ deletion'),{hbF:12}),f:P('EA',null,27,78,['aa','aa'],['E','A'])}],
+['Gene study: β⁺, unspecified, HPFH','β⁰/E vs HPFH/E',{method:'CE',ga:21,F:98.6,E:1.4,m:P('EA',null,27,78,['aa','aa'],['E','A']),f:Object.assign(P('FA2',2.0,null,74,['aa','aa'],['H','0'],'SEA-HPFH / codon 41/42'),{hbF:78})}],
+['Gene study: β⁺, unspecified, HPFH','Raised Hb F, HPFH not tested',{method:'CE',ga:20,F:100,m:Object.assign(P('A2A F',2.2,null,85,['aa','aa'],['A','A']),{hbF:22}),f:P('A2A',5.4,null,63,['aa','aa'],['0','A'],'codon 17')}],
 ['Combined α + β','Hb E + α-thal 2',{method:'CE',ga:19,F:94.0,A:3.8,E:1.7,B:0.5,m:P('EA',null,24,72,['SEA','aa'],['E','A']),f:P('A2A H',2.0,null,63,['SEA','a37'],['A','A'])}],
 ['Combined α + β','Hb E + α-thal 1',{method:'CE',ga:21,F:88.6,A:4.2,E:1.1,B:5.8,m:P('A2A',2.4,null,67,['SEA','aa'],['A','A']),f:P('EA',null,22,70,['SEA','aa'],['E','A'])}],
 ['Combined α + β','AEBart\'s (Hb H + Hb E)',{method:'CE',ga:20,F:69.0,A:7.0,E:1.3,B:22.1,H:0.3,m:P('EA',null,23,70,['SEA','aa'],['E','A']),f:P('EA Bart\'s',null,14,62,['SEA','a37'],['E','A'])}],

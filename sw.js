@@ -1,6 +1,6 @@
 // Offline cache for fetaltyping. The cache name changes whenever any file changes, so a new upload replaces the old copy
 // on the next online launch; until then (and whenever offline) the stored copy is used.
-const CACHE = 'sakita-fetalhb-4cf72ec7ca';
+const CACHE = 'sakita-fetalhb-919815a99a';
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting()));
